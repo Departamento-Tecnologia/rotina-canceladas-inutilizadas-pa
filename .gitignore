@@ -1,0 +1,8 @@
+*__pycache__
+*__init__.py
+can_inu_PA.ipynb
+.venv
+/.pytest_cache
+/dist
+/build
+canceladas_inutilizadas.spec

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Manual de Utilização - Relatórios PA</title>
+    <link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
+    <style>
+        body { font-family: 'Montserrat', sans-serif; margin: 40px; line-height: 1.6; background-color: #031026; color: #000000; letter-spacing: -0.5px; }
+        h1, h2 { color: #031026; }
+        code { background-color: #fffefe; color: #f26d31; padding: 2px 4px; border-radius: 4px; font-family: Consolas, monospace; }
+        ul, ol { margin-left: 20px; }
+        .section { margin-bottom: 35px; }
+        .box { background: #eee; border-radius: 8px; padding: 25px; box-shadow: 0 0 8px rgba(0,0,0,0.1); }
+        .imagem-centralizada { display: block; margin: 0 auto; width: 45%; }
+        .imagem-centralizada2 { display: block; margin: 0 auto; width: 55%; }
+        .imagens-lado-a-lado { display: flex; justify-content: center; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin: 10px 0; }
+        .imagens-lado-a-lado a { flex: 1 1 0; max-width: 48%; }
+        .imagens-lado-a-lado img { width: 100%; height: auto; display: block; }
+
+        /* Carrossel */
+        .carrossel { position: relative; width: 70%; margin: 0 auto; border-radius: 8px; background: transparent; outline: none; }
+        .carrossel:focus-visible { box-shadow: 0 0 0 3px #f26d31; border-radius: 8px; }
+        .carrossel-janela { overflow: hidden; touch-action: pan-y; padding: 10px 0; }
+        .carrossel-trilho { display: flex; transition: transform 0.4s ease; will-change: transform; }
+        .carrossel-slide { flex-shrink: 0; flex-grow: 0; box-sizing: border-box; padding: 0 8px; opacity: 0.35; transform: scale(0.88); transition: opacity 0.4s ease, transform 0.4s ease; }
+        .carrossel-slide.ativo { opacity: 1; transform: scale(1); }
+        .carrossel-slide.clone { pointer-events: none; }
+        .carrossel-slide a { display: block; }
+        .carrossel-slide img { display: block; width: 100%; height: auto; cursor: zoom-in; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .carrossel-botao { position: absolute; top: calc(50% - 30px); transform: translateY(-50%); background: #031026; color: #fff; border: 2px solid #fff; width: 42px; height: 42px; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2; box-shadow: 0 2px 6px rgba(0,0,0,0.3); transition: background 0.2s, transform 0.2s; }
+        .carrossel-botao:hover { background: #f26d31; transform: translateY(-50%) scale(1.08); }
+        .carrossel-botao.anterior { left: 10px; }
+        .carrossel-botao.proximo { right: 10px; }
+        .carrossel-rodape { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #031026; color: #fff; border-radius: 8px; font-size: 14px; margin-top: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+        .carrossel-legenda { font-weight: 600; }
+        .carrossel-contador { font-variant-numeric: tabular-nums; opacity: 0.85; font-size: 13px; }
+        .carrossel-indicadores { display: flex; justify-content: center; gap: 8px; }
+        .carrossel-indicador { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.35); border: 1px solid rgba(255,255,255,0.7); cursor: pointer; padding: 0; transition: background 0.2s, transform 0.2s; }
+        .carrossel-indicador:hover { background: rgba(255,255,255,0.7); }
+        .carrossel-indicador.ativo { background: #f26d31; border-color: #f26d31; transform: scale(1.25); }
+        .carrossel-dica { text-align: center; font-size: 12px; color: #555; margin-top: 6px; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <img src="img/logoIFCT.png" alt="Logo IFCT" width="250" style="display: block; margin: 0 auto;">
+        <h1 style="text-align: center;">📘 MANUAL DE USO 📘</h1>
+        <h2 style="text-align: center;">CANCELADAS E INUTILIZADAS - PARÁ</h2>
+        <p style="text-align: center; opacity: 0.5;">Departamento Tecnologia e Inovação</p>
+
+        <nav>
+            <h2>📃 SUMÁRIO</h2>
+            <ul>
+                <li>🎯<a href="#objetivo">OBJETIVO</a></li>
+                <li>🔧<a href="#reqiniciais">REQUISITOS INICIAIS</a></li>
+                <li>🚀<a href="#comoutilizar">COMO UTILIZAR</a></li>
+                <li style="margin-left: 20px;">🔻<a href="#comoutilizar">SELEÇÃO DO MODO DE PROCESSAMENTO</a></li>
+                <li style="margin-left: 20px;">🔻<a href="#atualização">ALIMENTAÇÃO DOS RELATÓRIOS E EXECUÇÃO</a></li>
+                <li>⚠️<a href="#erros">ERROS COMUNS</a></li>
+                <li>📞<a href="#suporte">SUPORTE</a></li>
+            </ul>
+        </nav>
+        <div class="section" id="objetivo">
+            <h2> 🎯 OBJETIVO</h2>
+                <p style="text-align: justify;">
+                    A ferramenta Canceladas e Inutilizadas - PA facilita a realização do SPED Fiscal referente às notas canceladas e inutilizadas da competência em análise, com o objetivo de reduzir erros, retrabalho e otimizar o tempo de execução da rotina.
+                </p>
+        </div>
+
+        <div class="section" id="reqiniciais">
+            <h2>🔧 REQUISITOS INICIAIS</h2>
+            <ul>
+                <li>📃 Relatórios <strong>SEFAZ</strong> de NF-e e/ou NFC-e da competência fiscal (mês anterior), em <code>.xlsx</code>, salvos dentro da pasta <code>NFE SAIDA</code> (ou <code>NFE SAÍDA</code>) da empresa.</li>
+                <li>📃 Relatórios de <strong>Inutilização</strong> NF-e e/ou NFC-e obtidos pelos sites competentes, em <code>.xlsx</code>, salvos dentro da pasta <code>SEQUENCIAL\{MM AAAA}</code> da empresa.</li>
+                <li>🗂️ O nome dos arquivos e/ou pastas devem conter a competência no formato <code>MM AAAA</code> (ex.: <code>03 2026</code>).</li>
+                <li>🏢 Empresa cadastrada na <strong>planilha matriz</strong> como <code>UF = PA</code>.</li>
+            </ul>
+        </div>
+
+        <div class="section" id="comoutilizar">
+            <h2>🚀 COMO UTILIZAR</h2>
+            <h4>Passo a Passo (Seleção de processamento por modo).</h4>
+            <ol><mark>📍 Dica: Clique nas imagens para expandi-las</mark></ol>
+            <ol>
+                <li>
+                    Selecione o modo conforme os relatórios disponíveis:
+                    <ul>
+                        <li><strong>Todos</strong> — quando tiver relatório de NF-e e NFC-e</li>
+                        <li><strong>Apenas NF-e</strong> — quando tiver somente o relatório de NF-e</li>
+                        <li><strong>Apenas NFC-e</strong> — quando tiver somente o relatório de NFC-e</li>
+                    </ul>
+                </li>
+                <br>
+                <div class="carrossel" id="carrosselModo" tabindex="0" aria-roledescription="carrossel" aria-label="Modos de processamento">
+                    <div class="carrossel-janela">
+                        <div class="carrossel-trilho">
+                            <div class="carrossel-slide clone" aria-hidden="true">
+                                <img src="img/1.3_escolha_modoNFCe.png" alt="">
+                            </div>
+                            <div class="carrossel-slide ativo" data-legenda="Modo Todos (NF-e + NFC-e)">
+                                <a href="img/1_escolha_modo.png" target="_blank">
+                                    <img src="img/1_escolha_modo.png" alt="Modo Todos">
+                                </a>
+                            </div>
+                            <div class="carrossel-slide" data-legenda="Modo Apenas NF-e">
+                                <a href="img/1.2_escolha_modoNFe.png" target="_blank">
+                                    <img src="img/1.2_escolha_modoNFe.png" alt="Modo Apenas NF-e">
+                                </a>
+                            </div>
+                            <div class="carrossel-slide" data-legenda="Modo Apenas NFC-e">
+                                <a href="img/1.3_escolha_modoNFCe.png" target="_blank">
+                                    <img src="img/1.3_escolha_modoNFCe.png" alt="Modo Apenas NFC-e">
+                                </a>
+                            </div>
+                            <div class="carrossel-slide clone" aria-hidden="true">
+                                <img src="img/1_escolha_modo.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carrossel-botao anterior" type="button" aria-label="Slide anterior">&#10094;</button>
+                    <button class="carrossel-botao proximo" type="button" aria-label="Próximo slide">&#10095;</button>
+                    <div class="carrossel-rodape">
+                        <span class="carrossel-legenda"></span>
+                        <div class="carrossel-indicadores">
+                            <button class="carrossel-indicador ativo" type="button" aria-label="Slide 1"></button>
+                            <button class="carrossel-indicador" type="button" aria-label="Slide 2"></button>
+                            <button class="carrossel-indicador" type="button" aria-label="Slide 3"></button>
+                        </div>
+                        <span class="carrossel-contador"></span>
+                    </div>
+                </div>
+                <p class="carrossel-dica">Use as setas do teclado (← →), arraste, ou clique nos botões para navegar. Clique na imagem para ampliar.</p>
+                <script>
+                    (function () {
+                        const carrossel = document.getElementById('carrosselModo');
+                        const trilho = carrossel.querySelector('.carrossel-trilho');
+                        const todosSlides = carrossel.querySelectorAll('.carrossel-slide');
+                        const slides = carrossel.querySelectorAll('.carrossel-slide:not(.clone)');
+                        const indicadores = carrossel.querySelectorAll('.carrossel-indicador');
+                        const legenda = carrossel.querySelector('.carrossel-legenda');
+                        const contador = carrossel.querySelector('.carrossel-contador');
+                        const janela = carrossel.querySelector('.carrossel-janela');
+                        let indiceAtual = 0;
+                        let larguraSlide = 0;
+
+                        function medir() {
+                            const larguraJanela = janela.getBoundingClientRect().width;
+                            larguraSlide = Math.round(larguraJanela * 0.78);
+                            todosSlides.forEach(s => { s.style.width = larguraSlide + 'px'; });
+                        }
+
+                        function atualizar(indice) {
+                            indiceAtual = (indice + slides.length) % slides.length;
+                            medir();
+                            const larguraJanela = janela.getBoundingClientRect().width;
+                            const deslocamento = (larguraJanela - larguraSlide) / 2 - (indiceAtual + 1) * larguraSlide;
+                            trilho.style.transform = 'translateX(' + deslocamento + 'px)';
+                            slides.forEach((s, i) => s.classList.toggle('ativo', i === indiceAtual));
+                            indicadores.forEach((ind, i) => ind.classList.toggle('ativo', i === indiceAtual));
+                            legenda.textContent = slides[indiceAtual].dataset.legenda || '';
+                            contador.textContent = (indiceAtual + 1) + ' / ' + slides.length;
+                        }
+
+                        window.addEventListener('resize', () => atualizar(indiceAtual));
+                        window.addEventListener('load', () => atualizar(indiceAtual));
+
+                        carrossel.querySelector('.anterior').addEventListener('click', () => atualizar(indiceAtual - 1));
+                        carrossel.querySelector('.proximo').addEventListener('click', () => atualizar(indiceAtual + 1));
+                        indicadores.forEach((ind, i) => ind.addEventListener('click', () => atualizar(i)));
+                        slides.forEach((slide, i) => {
+                            slide.addEventListener('click', (e) => {
+                                if (i !== indiceAtual) { e.preventDefault(); atualizar(i); }
+                            });
+                        });
+
+                        carrossel.addEventListener('keydown', (e) => {
+                            if (e.key === 'ArrowLeft') { atualizar(indiceAtual - 1); e.preventDefault(); }
+                            if (e.key === 'ArrowRight') { atualizar(indiceAtual + 1); e.preventDefault(); }
+                        });
+
+                        let inicioX = null;
+                        janela.addEventListener('touchstart', (e) => { inicioX = e.touches[0].clientX; }, { passive: true });
+                        janela.addEventListener('touchend', (e) => {
+                            if (inicioX === null) return;
+                            const delta = e.changedTouches[0].clientX - inicioX;
+                            if (Math.abs(delta) > 40) atualizar(indiceAtual + (delta < 0 ? 1 : -1));
+                            inicioX = null;
+                        });
+
+                        atualizar(0);
+                    })();
+                </script>
+
+
+                <br>
+                <hr>
+                <br>
+
+        <div class="section" id="atualização">
+            <h2>🚀 COMO UTILIZAR</h2>
+            <h4>Passo a Passo (Alimentação dos relatórios e execução).</h4>
+            <ol><mark>📍 Dica: Clique nas imagens para expandi-las</mark></ol>
+            <ol>
+                2 - Informe o <strong>Relatório SEFAZ de NF-e</strong> e o <strong>Relatório de Inutilização NF-e</strong> (pode colar o caminho ou clicar no ícone <code>📂</code> para selecionar). Ignore esta etapa se o modo escolhido for <em>Apenas NFC-e</em>.
+                <br>
+                <div class="imagens-lado-a-lado">
+                    <a href="img/2_selecao_NFe.png" target="_blank">
+                        <img src="img/2_selecao_NFe.png" alt="Seleção do Relatório SEFAZ NF-e">
+                    </a>
+                    <a href="img/3_selecao_NFeInutilizada.png" target="_blank">
+                        <img src="img/3_selecao_NFeInutilizada.png" alt="Seleção do Relatório de Inutilização NF-e">
+                    </a>
+                </div>
+
+                <br>
+                <hr>
+                <br>
+
+                3 - Informe o <strong>Relatório SEFAZ de NFC-e</strong> e o <strong>Relatório de Inutilização NFC-e</strong>. Ignore esta etapa se o modo escolhido for <em>Apenas NF-e</em>.
+                <br>
+                <div class="imagens-lado-a-lado">
+                    <a href="img/4_selecao_NFCe.png" target="_blank">
+                        <img src="img/4_selecao_NFCe.png" alt="Seleção do Relatório SEFAZ NFC-e">
+                    </a>
+                    <a href="img/5_selecao_NFCeInutilizada.png" target="_blank">
+                        <img src="img/5_selecao_NFCeInutilizada.png" alt="Seleção do Relatório de Inutilização NFC-e">
+                    </a>
+                </div>
+
+                <br>
+                <hr>
+                <br>
+
+                4 - No campo <strong>Onde Salvar</strong>, selecione a pasta da competência (<code>SEQUENCIAL\{MM AAAA}</code>) onde os arquivos gerados serão salvos.
+                <br>
+                <a href="img/6_selecao_salvamento.png" target="_blank">
+                <img src="img/6_selecao_salvamento.png" alt="Seleção do diretório de salvamento" class="imagem-centralizada"></a>
+
+                <br>
+                <hr>
+                <br>
+
+                5 - Clique em <strong>Iniciar</strong>. A ferramenta valida os caminhos, identifica a empresa pela pasta (padrão <code>{CÓDIGO} - NOME</code>), confere na matriz fiscal se a UF é <code>PA</code> e processa os relatórios.
+                <br>
+                <a href="img/7_iniciacao.png" target="_blank">
+                <img src="img/7_iniciacao.png" alt="Botão Iniciar" class="imagem-centralizada"></a>
+
+                <br>
+                <hr>
+                <br>
+
+                6 - Ao final, uma mensagem exibe o <strong>nome e CNPJ da empresa</strong> e o status de cada tipo processado (<code>MOVIMENTO</code> ou <code>SEM MOVIMENTO</code>). Na pasta de destino serão gerados o arquivo <code>SPED CANCELADAS E INUTILIZADAS PA {MÊS} {ANO}.txt</code> e o <code>Relatorio_Tarefas.txt</code>.
+                <br>
+                <div class="imagens-lado-a-lado">
+                    <a href="img/8_relatorio.png" target="_blank">
+                        <img src="img/8_relatorio.png" alt="Mensagem final de resultado">
+                    </a>
+                    <a href="img/9_arquivos_gerados.png" target="_blank">
+                        <img src="img/9_arquivos_gerados.png" alt="Arquivos gerados na pasta de destino">
+                    </a>
+                </div>
+
+            </ol>
+        </div>
+
+        <div class="section" id="erros">
+            <h2>⚠️ ERROS COMUNS E SOLUÇÕES</h2>
+            <h4>Durante o uso do sistema, alguns erros podem acontecer. Abaixo estão os principais problemas, suas causas e como resolvê-los:</h4>
+            <table border="1" cellpadding="8" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Erro exibido no sistema</th>
+                        <th>Possível causa</th>
+                        <th>Solução recomendada</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Preencha todos os campos antes de iniciar.</td>
+                        <td>Algum campo obrigatório para o modo escolhido ficou em branco.</td>
+                        <td>Preencha todos os campos exigidos pelo modo (Todos, Apenas NF-e ou Apenas NFC-e) e tente novamente.</td>
+                    </tr>
+                    <tr>
+                        <td>Relatório SEFAZ: o arquivo deve estar dentro da pasta "NFE SAIDA" ou "NFE SAÍDA".</td>
+                        <td>O arquivo selecionado não está na pasta esperada da estrutura da empresa.</td>
+                        <td>Mova (ou baixe) o relatório para a pasta <code>NFE SAIDA</code> da empresa antes de selecioná-lo.</td>
+                    </tr>
+                    <tr>
+                        <td>Relatório SEFAZ: o nome do arquivo deve conter a competência "{MM AAAA}".</td>
+                        <td>O nome do arquivo não tem a competência (mês/ano) esperada no padrão <code>MM AAAA</code>.</td>
+                        <td>Renomeie o arquivo para incluir a competência (ex.: <code>...03 2026.xlsx</code>) ou confirme que está processando o mês correto.</td>
+                    </tr>
+                    <tr>
+                        <td>Relatório Inutilização: O caminho deve estar dentro da pasta "SEQUENCIAL".</td>
+                        <td>O arquivo de inutilização não está dentro da estrutura <code>SEQUENCIAL\...</code> da empresa.</td>
+                        <td>Salve o relatório de inutilização em <code>SEQUENCIAL\{MM AAAA}</code> antes de selecioná-lo.</td>
+                    </tr>
+                    <tr>
+                        <td>Relatório Inutilização: O arquivo deve estar na pasta da competência "{MM AAAA}".</td>
+                        <td>O arquivo está em <code>SEQUENCIAL</code>, mas não na subpasta do mês/ano correto.</td>
+                        <td>Mova o arquivo para a subpasta da competência (ex.: <code>SEQUENCIAL\03 2026\</code>).</td>
+                    </tr>
+                    <tr>
+                        <td>Onde Salvar: O diretório deve estar dentro da pasta "SEQUENCIAL".</td>
+                        <td>O diretório escolhido não está dentro da estrutura <code>SEQUENCIAL</code>.</td>
+                        <td>Selecione a pasta da competência dentro de <code>SEQUENCIAL</code>.</td>
+                    </tr>
+                    <tr>
+                        <td>Onde Salvar: O diretório deve ser a pasta da competência "{MM AAAA}".</td>
+                        <td>A pasta escolhida não corresponde ao mês/ano da competência atual.</td>
+                        <td>Selecione a subpasta <code>SEQUENCIAL\{MM AAAA}</code> correta.</td>
+                    </tr>
+                    <tr>
+                        <td>Não foi possível localizar o código da empresa no caminho.</td>
+                        <td>A pasta da empresa não segue o padrão <code>{CÓDIGO} - NOME</code>.</td>
+                        <td>Ajuste o nome da pasta da empresa para o padrão esperado ou selecione um arquivo dentro da pasta correta.</td>
+                    </tr>
+                    <tr>
+                        <td>Empresa {código} não encontrada na planilha matriz.</td>
+                        <td>O código não existe na matriz fiscal do mês atual.</td>
+                        <td>Confira se o código da empresa está correto e se a matriz (<code>FISCAL_MATRIZ-MM-AAAA.xlsx</code>) do mês já está disponível.</td>
+                    </tr>
+                    <tr>
+                        <td>Empresa {código} é do estado {UF}.</td>
+                        <td>A empresa está cadastrada em uma UF diferente de PA.</td>
+                        <td>A ferramenta processa apenas empresas do Pará. Utilize a rotina específica do estado correspondente.</td>
+                    </tr>
+                    <tr>
+                        <td>Não foi possível identificar o cabeçalho do arquivo.</td>
+                        <td>O Excel informado está em formato inesperado (cabeçalho ausente ou colunas diferentes).</td>
+                        <td>Baixe novamente o relatório na origem (SEFA/GREPAM) sem alterações manuais na planilha.</td>
+                    </tr>
+                    <tr>
+                        <td>Diretório da fonte de dados não encontrado: Y:\...</td>
+                        <td>Sem acesso ao diretório de rede onde fica a matriz fiscal.</td>
+                        <td>Verifique sua conexão com a rede corporativa e se o drive <code>Y:\</code> está mapeado.</td>
+                    </tr>
+                    <tr>
+                        <td>Ocorreu um erro: ... (mensagem genérica)</td>
+                        <td>Qualquer falha não tratada (arquivo corrompido, permissão negada, etc.).</td>
+                        <td>Copie a mensagem exibida e envie ao suporte técnico.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section" id="suporte">
+            <h2>📞 SUPORTE</h2>
+            <p>Em caso de dúvidas, consulte seus coordenadores ou o desenvolvedor.</p>
+            <h4>Contate o Suporte Técnico:</h4>
+            <ul>
+               <li><strong>WhatsApp/Telefone:</strong><a href="https://wa.me/556684179308"> (66) 98417-9308 </a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
